@@ -1,0 +1,106 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * ghx_hr_payroll_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 02:56+0000\n"
+"PO-Revision-Date: 2026-12-20 02:56+0000\n"
+"Last-Translator: \n"
+"Language: ar\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: ghx_hr_payroll_account
+msgid "Accounting"
+msgstr "المحاسبة"
+
+#. module: ghx_hr_payroll_account
+msgid "Accounting Date"
+msgstr "تاريخ القيد"
+
+#. module: ghx_hr_payroll_account
+#. odoo-python
+#: code:addons/ghx_hr_payroll_account/models/hr_payslip.py
+msgid "Adjustment Entry"
+msgstr "قيد تسوية"
+
+#. module: ghx_hr_payroll_account
+#. odoo-python
+#: code:addons/ghx_hr_payroll_account/models/hr_payslip.py
+#, python-format
+msgid "Cancellation of %s"
+msgstr "إلغاء %s"
+
+#. module: ghx_hr_payroll_account
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: ghx_hr_payroll_account
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: ghx_hr_payroll_account
+msgid "Credit Account"
+msgstr "الحساب الدائن"
+
+#. module: ghx_hr_payroll_account
+msgid "Credited with the amount of the rule, e.g. the salaries payable for the net, or the tax payable for a deduction."
+msgstr "يُقيَّد دائناً بمبلغ القاعدة، مثل الرواتب المستحقة للصافي أو الضريبة المستحقة للاستقطاع."
+
+#. module: ghx_hr_payroll_account
+msgid "Debit Account"
+msgstr "الحساب المدين"
+
+#. module: ghx_hr_payroll_account
+msgid "Debited with the amount of the rule, e.g. the salary expense."
+msgstr "يُقيَّد مديناً بمبلغ القاعدة، مثل مصروف الرواتب."
+
+#. module: ghx_hr_payroll_account
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: ghx_hr_payroll_account
+msgid "Pay Slip"
+msgstr "قسيمة الراتب"
+
+#. module: ghx_hr_payroll_account
+msgid "Payslip Batches"
+msgstr "دفعات قسائم الرواتب"
+
+#. module: ghx_hr_payroll_account
+msgid "Salary Journal"
+msgstr "دفتر يومية الرواتب"
+
+#. module: ghx_hr_payroll_account
+msgid "Salary Rule"
+msgstr "قاعدة الراتب"
+
+#. module: ghx_hr_payroll_account
+#. odoo-python
+#: code:addons/ghx_hr_payroll_account/models/hr_payslip.py
+#, python-format
+msgid "Set the salary journal of the payslip %s, or the default one in the Payroll settings."
+msgstr "حدّد دفتر يومية الرواتب لقسيمة الراتب %s، أو الدفتر الافتراضي في إعدادات الرواتب."
+
+#. module: ghx_hr_payroll_account
+msgid "The date of the journal entry. Empty, the last day of the period."
+msgstr "تاريخ قيد اليومية. إن تُرك فارغاً: آخر يوم في الفترة."
+
+#. module: ghx_hr_payroll_account
+#. odoo-python
+#: code:addons/ghx_hr_payroll_account/models/hr_payslip.py
+#, python-format
+msgid "The entry of the payslip %(payslip)s is unbalanced by %(amount)s. Set the accounts of its salary rules, or a default account on the journal %(journal)s for the adjustment."
+msgstr "قيد قسيمة الراتب %(payslip)s غير متوازن بمبلغ %(amount)s. حدّد حسابات قواعد الراتب، أو حساباً افتراضياً في دفتر اليومية %(journal)s للتسوية."
+
+#. module: ghx_hr_payroll_account
+msgid "The journal of the entries of the confirmed payslips."
+msgstr "دفتر اليومية لقيود قسائم الرواتب المؤكدة."
+

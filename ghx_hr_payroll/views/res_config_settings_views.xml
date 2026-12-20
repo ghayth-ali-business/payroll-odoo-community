@@ -25,8 +25,7 @@
                     <block title="Accounting">
                         <setting id="ghx_hr_payroll_account"
                                  string="Payroll Entries"
-                                 help="Post payroll slips in accounting"
-                                 documentation="https://apps.odoo.com/apps/modules/17.0/ghx_hr_payroll_account/">
+                                 help="Post payroll slips in accounting">
                             <field name="module_ghx_hr_payroll_account"/>
                         </setting>
                     </block>

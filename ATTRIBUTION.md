@@ -12,3 +12,6 @@ Local modifications: GHX technical namespaces and display names. Original credit
 Adapted for HEXolution DX on 2026-12-18. Original copyright notices and LGPL-3 terms apply. Changes include technical names, module references, display names and maintenance metadata. No upstream endorsement is implied.
 
 ghx_hr_payroll (17.0.1.2.1) derives from om_hr_payroll by Odoo Mates, Odoo SA.
+
+
+`ghx_hr_payroll_account` and `ghx_hr_payroll_sy` are original HEXolution DX work, distributed under LGPL-3 like the rest of the repository.

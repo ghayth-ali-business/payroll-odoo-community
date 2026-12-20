@@ -1,7 +1,7 @@
 {
     'name': 'HEXolution Payroll',
     'category': 'Generic Modules/Human Resources',
-    'version': '17.0.1.2.3',
+    'version': '17.0.1.2.4',
     'sequence': 1,
     'maintainer': 'HEXolution DX',
     'website': 'https://hex-solution.com/',

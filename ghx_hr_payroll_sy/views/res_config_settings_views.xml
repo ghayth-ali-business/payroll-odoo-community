@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_sy" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.payroll.sy</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="ghx_hr_payroll.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='module_ghx_hr_payroll_account']/../.." position="after">
+                <block title="Syria" name="ghx_payroll_sy">
+                    <setting string="Social Insurance" company_dependent="1"
+                             help="Rates on the basic salary, up to the insured wage ceiling (zero: none)">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="ghx_sy_si_employee_rate" class="col-lg-6 o_light_label"/>
+                                <field name="ghx_sy_si_employee_rate"/>
+                            </div>
+                            <div class="row">
+                                <label for="ghx_sy_si_employer_rate" class="col-lg-6 o_light_label"/>
+                                <field name="ghx_sy_si_employer_rate"/>
+                            </div>
+                            <div class="row">
+                                <label for="ghx_sy_si_ceiling" class="col-lg-6 o_light_label"/>
+                                <field name="ghx_sy_si_ceiling"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting string="Salary Tax" company_dependent="1"
+                             help="On the gross salary after the employee insurance and the monthly exemption">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="ghx_sy_tax_rate" class="col-lg-6 o_light_label"/>
+                                <field name="ghx_sy_tax_rate"/>
+                            </div>
+                            <div class="row">
+                                <label for="ghx_sy_tax_exemption" class="col-lg-6 o_light_label"/>
+                                <field name="ghx_sy_tax_exemption"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
