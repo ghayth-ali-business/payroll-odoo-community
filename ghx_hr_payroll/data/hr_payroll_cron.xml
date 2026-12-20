@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- the batch of the month of the companies with Monthly Batch on: checked each day, created once a month -->
+    <record id="ir_cron_monthly_batch" model="ir.cron">
+        <field name="name">Payroll: Monthly Batch</field>
+        <field name="model_id" ref="model_hr_payslip_run"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_monthly_batch()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- the payslips queued to be emailed: triggered when payslips are queued, and each hour for the ones left -->
+    <record id="ir_cron_send_payslips" model="ir.cron">
+        <field name="name">Payroll: Email Payslips</field>
+        <field name="model_id" ref="model_hr_payslip"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_send_payslips()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>
