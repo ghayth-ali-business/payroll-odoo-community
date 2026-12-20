@@ -16,3 +16,6 @@ Adapted for HEXolution DX on 2026-12-18. Original copyright notices and LGPL-3 t
 ghx_hr_base (20.0.1.0.6) derives from om_hr_base by Odoo Mates.
 
 ghx_hr_payroll (2.5.13) derives from om_hr_payroll by Odoo Mates, Odoo SA.
+
+
+`ghx_hr_payroll_account` and `ghx_hr_payroll_sy` are original HEXolution DX work, distributed under LGPL-3 like the rest of the repository.

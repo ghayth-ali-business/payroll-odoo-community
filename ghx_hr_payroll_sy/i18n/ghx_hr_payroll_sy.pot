@@ -1,0 +1,127 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ghx_hr_payroll_sy
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 02:56+0000\n"
+"PO-Revision-Date: 2026-12-20 02:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model,name:ghx_hr_payroll_sy.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model,name:ghx_hr_payroll_sy.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model.fields,help:ghx_hr_payroll_sy.field_res_company__ghx_sy_si_employee_rate
+#: model:ir.model.fields,help:ghx_hr_payroll_sy.field_res_config_settings__ghx_sy_si_employee_rate
+msgid "Deducted from the basic salary of the employee, before the salary tax."
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model.fields,field_description:ghx_hr_payroll_sy.field_res_company__ghx_sy_si_employee_rate
+#: model:ir.model.fields,field_description:ghx_hr_payroll_sy.field_res_config_settings__ghx_sy_si_employee_rate
+msgid "Employee Social Insurance (%)"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model.fields,field_description:ghx_hr_payroll_sy.field_res_company__ghx_sy_si_employer_rate
+#: model:ir.model.fields,field_description:ghx_hr_payroll_sy.field_res_config_settings__ghx_sy_si_employer_rate
+msgid "Employer Social Insurance (%)"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model.fields,field_description:ghx_hr_payroll_sy.field_res_company__ghx_sy_si_ceiling
+#: model:ir.model.fields,field_description:ghx_hr_payroll_sy.field_res_config_settings__ghx_sy_si_ceiling
+msgid "Insured Wage Ceiling"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model.fields,field_description:ghx_hr_payroll_sy.field_res_company__ghx_sy_tax_exemption
+#: model:ir.model.fields,field_description:ghx_hr_payroll_sy.field_res_config_settings__ghx_sy_tax_exemption
+msgid "Monthly Tax Exemption"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model_terms:ir.ui.view,arch_db:ghx_hr_payroll_sy.res_config_settings_view_form_sy
+msgid ""
+"On the gross salary after the employee insurance and the monthly exemption"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model.fields,help:ghx_hr_payroll_sy.field_res_company__ghx_sy_si_employer_rate
+#: model:ir.model.fields,help:ghx_hr_payroll_sy.field_res_config_settings__ghx_sy_si_employer_rate
+msgid "Paid by the company on the basic salary, on top of the salary."
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model_terms:ir.ui.view,arch_db:ghx_hr_payroll_sy.res_config_settings_view_form_sy
+msgid "Rates on the basic salary, up to the insured wage ceiling (zero: none)"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:hr.salary.rule,name:ghx_hr_payroll_sy.hr_rule_sy_tax
+#: model_terms:ir.ui.view,arch_db:ghx_hr_payroll_sy.res_config_settings_view_form_sy
+msgid "Salary Tax"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model.fields,field_description:ghx_hr_payroll_sy.field_res_company__ghx_sy_tax_rate
+#: model:ir.model.fields,field_description:ghx_hr_payroll_sy.field_res_config_settings__ghx_sy_tax_rate
+msgid "Salary Tax (%)"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model_terms:ir.ui.view,arch_db:ghx_hr_payroll_sy.res_config_settings_view_form_sy
+msgid "Social Insurance"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:hr.salary.rule,name:ghx_hr_payroll_sy.hr_rule_sy_si_employee
+msgid "Social Insurance (Employee)"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:hr.salary.rule,name:ghx_hr_payroll_sy.hr_rule_sy_si_employer
+msgid "Social Insurance (Employer)"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model_terms:ir.ui.view,arch_db:ghx_hr_payroll_sy.res_config_settings_view_form_sy
+msgid "Syria"
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model.fields,help:ghx_hr_payroll_sy.field_res_company__ghx_sy_si_ceiling
+#: model:ir.model.fields,help:ghx_hr_payroll_sy.field_res_config_settings__ghx_sy_si_ceiling
+msgid ""
+"The highest monthly basic salary the social insurance applies to. Zero: no "
+"ceiling."
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model.fields,help:ghx_hr_payroll_sy.field_res_company__ghx_sy_tax_exemption
+#: model:ir.model.fields,help:ghx_hr_payroll_sy.field_res_config_settings__ghx_sy_tax_exemption
+msgid ""
+"The part of the monthly salary free of the salary tax (the minimum wage), in"
+" the company currency."
+msgstr ""
+
+#. module: ghx_hr_payroll_sy
+#: model:ir.model.fields,help:ghx_hr_payroll_sy.field_res_company__ghx_sy_tax_rate
+#: model:ir.model.fields,help:ghx_hr_payroll_sy.field_res_config_settings__ghx_sy_tax_rate
+msgid "The rate of the salary tax on the monthly taxable salary."
+msgstr ""

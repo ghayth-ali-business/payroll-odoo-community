@@ -1,0 +1,95 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * ghx_hr_payroll_sy
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-20 02:56+0000\n"
+"PO-Revision-Date: 2026-12-20 02:56+0000\n"
+"Last-Translator: \n"
+"Language: ar\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: ghx_hr_payroll_sy
+msgid "Companies"
+msgstr "الشركات"
+
+#. module: ghx_hr_payroll_sy
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: ghx_hr_payroll_sy
+msgid "Deducted from the basic salary of the employee, before the salary tax."
+msgstr "يُقتطع من الراتب الأساسي للموظف قبل ضريبة الرواتب."
+
+#. module: ghx_hr_payroll_sy
+msgid "Employee Social Insurance (%)"
+msgstr "التأمينات الاجتماعية على الموظف (%)"
+
+#. module: ghx_hr_payroll_sy
+msgid "Employer Social Insurance (%)"
+msgstr "التأمينات الاجتماعية على صاحب العمل (%)"
+
+#. module: ghx_hr_payroll_sy
+msgid "Insured Wage Ceiling"
+msgstr "سقف الأجر المؤمَّن عليه"
+
+#. module: ghx_hr_payroll_sy
+msgid "Monthly Tax Exemption"
+msgstr "الإعفاء الضريبي الشهري"
+
+#. module: ghx_hr_payroll_sy
+msgid "On the gross salary after the employee insurance and the monthly exemption"
+msgstr "على إجمالي الراتب بعد تأمينات الموظف والإعفاء الشهري"
+
+#. module: ghx_hr_payroll_sy
+msgid "Paid by the company on the basic salary, on top of the salary."
+msgstr "تدفعه الشركة على الراتب الأساسي إضافة إلى الراتب."
+
+#. module: ghx_hr_payroll_sy
+msgid "Rates on the basic salary, up to the insured wage ceiling (zero: none)"
+msgstr "نسب على الراتب الأساسي حتى سقف الأجر المؤمَّن عليه (صفر: بلا سقف)"
+
+#. module: ghx_hr_payroll_sy
+msgid "Salary Tax"
+msgstr "ضريبة الرواتب والأجور"
+
+#. module: ghx_hr_payroll_sy
+msgid "Salary Tax (%)"
+msgstr "ضريبة الرواتب والأجور (%)"
+
+#. module: ghx_hr_payroll_sy
+msgid "Social Insurance"
+msgstr "التأمينات الاجتماعية"
+
+#. module: ghx_hr_payroll_sy
+msgid "Social Insurance (Employee)"
+msgstr "التأمينات الاجتماعية (حصة الموظف)"
+
+#. module: ghx_hr_payroll_sy
+msgid "Social Insurance (Employer)"
+msgstr "التأمينات الاجتماعية (حصة صاحب العمل)"
+
+#. module: ghx_hr_payroll_sy
+msgid "Syria"
+msgstr "سوريا"
+
+#. module: ghx_hr_payroll_sy
+msgid "The highest monthly basic salary the social insurance applies to. Zero: no ceiling."
+msgstr "أعلى راتب أساسي شهري تُحسب عليه التأمينات الاجتماعية. صفر: بلا سقف."
+
+#. module: ghx_hr_payroll_sy
+msgid "The part of the monthly salary free of the salary tax (the minimum wage), in the company currency."
+msgstr "الجزء المعفى من ضريبة الرواتب من الراتب الشهري (الحد الأدنى للأجور) بعملة الشركة."
+
+#. module: ghx_hr_payroll_sy
+msgid "The rate of the salary tax on the monthly taxable salary."
+msgstr "نسبة ضريبة الرواتب على الراتب الشهري الخاضع للضريبة."
+

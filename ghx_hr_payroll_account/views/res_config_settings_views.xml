@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_account" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.payroll.account</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="ghx_hr_payroll.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='module_ghx_hr_payroll_account']/.." position="inside">
+                <div class="content-group" invisible="not module_ghx_hr_payroll_account">
+                    <div class="mt8">
+                        <label for="ghx_payroll_journal_id" class="o_light_label"/>
+                        <field name="ghx_payroll_journal_id" options="{'no_create': True}"/>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

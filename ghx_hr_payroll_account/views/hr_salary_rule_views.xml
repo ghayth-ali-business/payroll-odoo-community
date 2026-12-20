@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_salary_rule_form_account" model="ir.ui.view">
+        <field name="name">hr.salary.rule.form.account</field>
+        <field name="model">hr.salary.rule</field>
+        <field name="inherit_id" ref="ghx_hr_payroll.hr_salary_rule_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Accounting" name="accounting">
+                    <group>
+                        <field name="account_debit_id" options="{'no_create': True}"/>
+                        <field name="account_credit_id" options="{'no_create': True}"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
