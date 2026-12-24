@@ -1646,3 +1646,14 @@ msgstr "يجب تحديد عقد لإنشاء بند مرتب"
 #: model:ir.model.fields,help:ghx_hr_payroll.field_hr_salary_rule__amount_percentage_base
 msgid "result will be affected to a variable"
 msgstr "النتيجة سوف تتأثر بالمتغير"
+
+#. module: ghx_hr_payroll
+#: model:ir.model.fields,help:ghx_hr_payroll.field_hr_version_salary_component__currency_id
+msgid "The currency of the amount. In another currency than the company, each payslip pays it at the exchange rate of the last day of its period."
+msgstr "عملة المبلغ. إذا كانت غير عملة الشركة، تدفعه كل قسيمة راتب بسعر الصرف في آخر يوم من فترتها."
+
+#. module: ghx_hr_payroll
+#. odoo-python
+#: code:addons/ghx_hr_payroll/models/hr_salary_component.py:0
+msgid "The salary component %(component)s of %(employee)s is in %(currency)s: enter an exchange rate of this currency on or before %(date)s."
+msgstr "مكوّن الراتب %(component)s للموظف %(employee)s بعملة %(currency)s: أدخل سعر صرف لهذه العملة بتاريخ %(date)s أو قبله."

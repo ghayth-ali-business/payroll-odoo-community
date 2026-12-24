@@ -6,7 +6,7 @@ from pathlib import Path
 from psycopg2 import IntegrityError
 
 from odoo import Command
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import mute_logger
 
@@ -132,6 +132,56 @@ class TestSalaryComponent(TransactionCase):
         # a version of an employee is unique by date
         copied = employee.current_version_id.copy({'date_version': date(2026, 7, 1)})
         self.assertEqual(copied.get_component('HOUSING'), 800.0)
+
+    def _foreign_currency(self, rates):
+        currency = self.env['res.currency'].create({'name': 'ZZF', 'symbol': 'Z', 'rounding': 0.01})
+        self.env['res.currency.rate'].create([
+            {'currency_id': currency.id, 'company_id': self.env.company.id, 'name': name, 'rate': rate}
+            for name, rate in rates])
+        return currency
+
+    def test_component_in_another_currency(self):
+        """ The amount keeps its currency, and is paid at the rate of the last day of the period. """
+        self.housing.currency_id = self._foreign_currency([
+            ('2026-01-01', 0.5), ('2026-08-15', 0.25), ('2026-09-01', 0.1)])
+        rule = self.env['hr.salary.rule'].create({
+            'name': 'Housing', 'code': 'HOUSING', 'sequence': 40, 'category_id': self.deduction.id,
+            'amount_select': 'code', 'amount_python_compute': 'result = components.HOUSING',
+        })
+        self.structure.write({'rule_ids': [Command.link(rule.id)]})
+        employee = self._create_employee(components=[(self.housing, 100.0), (self.transport, 200.0)])
+        version = employee.current_version_id
+        line = version.salary_component_ids.filtered(lambda line: line.code == 'HOUSING')
+        self.assertEqual(line.currency_id, self.housing.currency_id)
+        self.assertEqual(line.amount, 100.0)
+        self.assertEqual(version.get_component('HOUSING', date(2026, 2, 1)), 200.0)
+        totals = self._payslip(employee)
+        self.assertEqual(totals['ALW'], 600.0, '100 at 4 on 31 August, and 200 in the company currency')
+        self.assertEqual(totals['HOUSING'], 400.0)
+        copied = version.copy({'date_version': date(2026, 7, 1)})
+        self.assertEqual(copied.get_component('HOUSING', date(2026, 2, 1)), 200.0)
+
+    def test_component_without_rate_stops_the_payslip(self):
+        self.housing.currency_id = self._foreign_currency([('2026-09-01', 0.1)])
+        employee = self._create_employee(components=[(self.housing, 100.0)])
+        with self.assertRaisesRegex(UserError, 'ZZF'):
+            self._payslip(employee)
+
+    def test_upgrade_keeps_the_amounts_in_company_currency(self):
+        """ The upgrade gives the amounts already entered the currency they were paid in. """
+        self.housing.currency_id = self._foreign_currency([('2026-01-01', 0.5)])
+        employee = self._create_employee(components=[(self.housing, 100.0)])
+        line = employee.current_version_id.salary_component_ids
+        self.env.flush_all()
+        self.env.cr.execute('ALTER TABLE hr_version_salary_component DROP COLUMN currency_id')
+        path = Path(__file__).parent.parent / 'migrations' / '2.6.0' / 'pre-migrate.py'
+        spec = importlib.util.spec_from_file_location('ghx_hr_payroll_pre_migrate_2_6_0', path)
+        script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(script)
+        script.migrate(self.env.cr, '20.0.2.5.14')
+        self.env.invalidate_all()
+        self.assertEqual(line.currency_id, self.env.company.currency_id)
+        self.assertEqual(line.get_amount(date(2026, 8, 31)), 100.0)
 
     def test_default_amount_proposed(self):
         line = self.env['hr.version.salary.component'].new({'component_id': self.housing.id})

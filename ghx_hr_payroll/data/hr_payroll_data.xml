@@ -115,7 +115,7 @@ already confirmed, e.g. after a raise dated back to a past month. It is negative
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute"># what the contract of the employee pays besides the wage
-result = sum(line.amount for line in contract.salary_component_ids
+result = sum(line.get_amount(payslip.date_to) for line in contract.salary_component_ids
              if line.component_id.category_id.code == 'ALW')</field>
             <field name="note">Pays every salary component of the contract that belongs to the Allowance
 category. Replace it with a rule per component, e.g. result = components.HOUSING, when each one has to
@@ -131,7 +131,7 @@ appear on its own line of the payslip.</field>
             <field name="condition_select">none</field>
             <field name="amount_select">code</field>
             <field name="amount_python_compute"># the amounts are held positive on the contract and deducted here
-result = -sum(line.amount for line in contract.salary_component_ids
+result = -sum(line.get_amount(payslip.date_to) for line in contract.salary_component_ids
               if line.component_id.category_id.code == 'DED')</field>
             <field name="note">Deducts every salary component of the contract that belongs to the Deduction
 category. The amounts are entered positive on the contract.</field>

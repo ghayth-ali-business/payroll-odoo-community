@@ -74,11 +74,12 @@ class HrVersion(models.Model):
         # a set would leave to the ids of the structures
         return list(dict.fromkeys(structures._get_parent_structure().ids))
 
-    def get_component(self, code):
-        """ :return: the amount of the salary component `code` on the version, 0.0 when it has none """
+    def get_component(self, code, date=None):
+        """ :return: the amount of the salary component `code` on the version, in the currency of the company at the
+            exchange rate of `date` (today by default), 0.0 when it has none """
         self.ensure_one()
         component = self.salary_component_ids.filtered(lambda line: line.code == code)[:1]
-        return component.amount
+        return component.get_amount(date or fields.Date.context_today(self)) if component else 0.0
 
     def get_attribute(self, code, attribute):
         return self.env['hr.contract.advantage.template'].search([('code', '=', code)], limit=1)[attribute]

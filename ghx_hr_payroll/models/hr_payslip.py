@@ -1003,7 +1003,7 @@ class HrPayslip(models.Model):
             # `components`, e.g. components.HOUSING
             components = BrowsableObject(
                 employee.id,
-                {line.code: line.amount for line in version.salary_component_ids if line.code},
+                {line.code: line.get_amount(payslip.date_to) for line in version.salary_component_ids if line.code},
                 self.env)
             localdict = dict(baselocaldict, employee=employee, contract=version, components=components,
                              **payslip._om_wage_rates(version))

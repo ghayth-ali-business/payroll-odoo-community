@@ -1,5 +1,5 @@
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class HrSalaryComponent(models.Model):
@@ -75,7 +75,10 @@ class HrVersionSalaryComponent(models.Model):
     code = fields.Char(related='component_id.code', store=True, string='Code')
     sequence = fields.Integer(related='component_id.sequence', store=True)
     amount = fields.Monetary(string='Amount')
-    currency_id = fields.Many2one(related='version_id.currency_id', string='Currency')
+    currency_id = fields.Many2one(
+        'res.currency', string='Currency', compute='_compute_currency_id', store=True, readonly=False, precompute=True,
+        help='The currency of the amount. In another currency than the company, each payslip pays it at the exchange '
+             'rate of the last day of its period.')
     company_id = fields.Many2one(related='version_id.company_id', store=True, string='Company')
 
     _version_component_uniq = models.Constraint(
@@ -101,12 +104,39 @@ class HrVersionSalaryComponent(models.Model):
                     ('component_id', '=', vals['component_id']),
                 ], limit=1)
             if duplicate:
-                if 'amount' in vals:
-                    duplicate.amount = vals['amount']
+                duplicate.write({name: vals[name] for name in ('amount', 'currency_id') if name in vals})
                 existing |= duplicate
             else:
                 remaining.append(vals)
         return super().create(remaining) | existing
+
+    @api.depends('component_id')
+    def _compute_currency_id(self):
+        for line in self:
+            line.currency_id = line.component_id.currency_id or line.version_id.currency_id
+
+    def get_amount(self, date):
+        """ The amount in the currency of the company, for the salary rules, e.g. line.get_amount(payslip.date_to).
+
+        :param date: the day of the exchange rate, the last one of the period paid
+        """
+        self.ensure_one()
+        company = self.company_id or self.env.company
+        currency = company.currency_id
+        if not self.amount or not self.currency_id or self.currency_id == currency:
+            return self.amount
+        foreign = (self.currency_id | currency).filtered(lambda c: c != company.root_id.currency_id)
+        for rate_currency in foreign:
+            if not self.env['res.currency.rate'].sudo().search_count([
+                ('currency_id', '=', rate_currency.id), ('company_id', 'in', (False, company.root_id.id)),
+                ('name', '<=', date),
+            ], limit=1):
+                raise UserError(_(
+                    'The salary component %(component)s of %(employee)s is in %(currency)s: enter an exchange rate of '
+                    'this currency on or before %(date)s.',
+                    component=self.component_id.name, employee=self.version_id.employee_id.name,
+                    currency=rate_currency.name, date=date))
+        return self.currency_id._convert(self.amount, currency, company, date)
 
     @api.onchange('component_id')
     def _onchange_component_id(self):
