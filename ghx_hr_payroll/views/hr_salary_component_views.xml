@@ -11,7 +11,7 @@
                 <field name="code"/>
                 <field name="category_id"/>
                 <field name="default_amount"/>
-                <field name="currency_id" column_invisible="1"/>
+                <field name="currency_id" groups="base.group_multi_currency"/>
                 <field name="company_id" groups="base.group_multi_company" optional="show"/>
             </list>
         </field>
